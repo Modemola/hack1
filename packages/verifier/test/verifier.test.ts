@@ -112,6 +112,20 @@ describe("DKIM verification", () => {
     expect(r.flags.map((f) => f.code)).toEqual(expect.arrayContaining(["FREE_EMAIL_DOMAIN", "DISPLAY_NAME_SPOOF"]));
   });
 
+  it("accepts message source pasted from Gmail's Show original (LF line endings, stray leading blank lines)", async () => {
+    const pasted = "\n\n  " + fx("nimbus-offer").replace(/\r\n/g, "\n");
+    const r = await analyzeEmail(pasted, opts);
+    expect(r.dkim.status).toBe("pass");
+    expect(r.emailId).toBe((await analyzeEmail(fx("nimbus-offer"), opts)).emailId);
+  });
+
+  it("explains that pasted letter text alone isn't a full email, instead of calling it fake", async () => {
+    const r = await analyzeEmail("Dear Aarav, we are pleased to offer you the role of Analyst.", opts);
+    expect(r.dkim.status).toBe("none");
+    expect(r.verdict).toBe("warning");
+    expect(r.detail).toMatch(/isn't a complete email/);
+  });
+
   it("produces a unique email id per email, so the same proof can't be submitted twice", async () => {
     const a = await analyzeEmail(await makeDemoEmail({ company: "orbit", kind: "OFFER", joinDate: new Date("2027-02-01") }), opts);
     const b = await analyzeEmail(await makeDemoEmail({ company: "orbit", kind: "OFFER", joinDate: new Date("2027-02-01") }), opts);

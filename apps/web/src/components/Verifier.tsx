@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Upload, FileCheck2, Loader2, RotateCcw, ExternalLink, HelpCircle, Stamp, Share2 } from "lucide-react";
+import { Upload, FileCheck2, Loader2, RotateCcw, ExternalLink, HelpCircle, Stamp, Share2, ClipboardPaste } from "lucide-react";
 import type { AnalysisReport } from "@pakka/verifier";
 import type { Hex } from "viem";
 import { VerdictCard } from "./VerdictCard";
@@ -48,6 +48,8 @@ export function Verifier({
   const [error, setError] = useState<string | null>(null);
   const [drag, setDrag] = useState(false);
   const [help, setHelp] = useState(false);
+  const [pasteOpen, setPasteOpen] = useState(false);
+  const [pasted, setPasted] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
 
@@ -100,6 +102,8 @@ export function Verifier({
   }, [initialSample]);
 
   const reset = () => {
+    setPasted("");
+    setPasteOpen(false);
     setReport(null);
     setEml(null);
     setError(null);
@@ -131,14 +135,46 @@ export function Verifier({
             <button className="btn btn-primary" onClick={() => fileRef.current?.click()} disabled={!!busy}>
               {busy === "file" ? <Loader2 className="size-4 animate-spin" /> : <FileCheck2 className="size-4" />} Choose .eml file
             </button>
+            <button className="btn btn-ghost" onClick={() => setPasteOpen((p) => !p)} aria-expanded={pasteOpen}>
+              <ClipboardPaste className="size-4" /> Paste instead
+            </button>
             <button className="btn btn-ghost" onClick={() => setHelp((h) => !h)} aria-expanded={help}>
               <HelpCircle className="size-4" /> How do I get it?
             </button>
           </div>
+          {pasteOpen && (
+            <form
+              className="text-left grid gap-2 mt-4 fade-up"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (pasted.trim()) void run(pasted, "paste");
+              }}
+            >
+              <label className="block">
+                <span className="label">Original message source</span>
+                <textarea
+                  className="input font-mono text-xs min-h-36"
+                  value={pasted}
+                  onChange={(e) => setPasted(e.target.value)}
+                  placeholder={"Delivered-To: you@college.edu\nDKIM-Signature: v=1; a=rsa-sha256; d=company.com; ...\nFrom: HR <hr@company.com>\n..."}
+                  spellCheck={false}
+                  autoComplete="off"
+                />
+              </label>
+              <p className="text-xs text-muted">
+                On a phone? Open gmail.com in your browser with <em>Desktop site</em> turned on, open the email, tap ⋮ → <em>Show original</em> → <em>Copy to clipboard</em>, and paste it here.
+                Pasting the letter&apos;s text alone won&apos;t work: Pakka needs the hidden signature at the top.
+              </p>
+              <button className="btn btn-primary justify-self-start" type="submit" disabled={!!busy || !pasted.trim()}>
+                {busy === "paste" ? <Loader2 className="size-4 animate-spin" /> : <FileCheck2 className="size-4" />} Check pasted email
+              </button>
+            </form>
+          )}
           {help && (
             <div className="text-left text-sm bg-sunk rounded-xl p-4 mt-4 grid gap-1.5 fade-up">
               <p>
-                <strong>Gmail:</strong> open the email → ⋮ (More) → <em>Download message</em>.
+                <strong>Gmail:</strong> open the email → ⋮ (More) → <em>Download message</em>. Or <em>Show original</em> → <em>Copy to clipboard</em>, then
+                use <em>Paste instead</em>.
               </p>
               <p>
                 <strong>Outlook:</strong> open the email → File → <em>Save as</em> → Outlook Message Format / .eml.

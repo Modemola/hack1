@@ -168,6 +168,14 @@ async function persona(page, who) {
   await shot(m, "phone-verified");
   const overflow = await m.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   if (overflow > 0) throw new Error(`Phone layout scrolls sideways by ${overflow}px`);
+  // Phones can't download .eml from the Gmail app; pasting "Show original" source must work too.
+  await m.getByRole("button", { name: "Check another email" }).click();
+  const source = await m.evaluate(async () => (await fetch("/api/demo-email?company=orbit&kind=OFFER")).text());
+  await m.getByRole("button", { name: "Paste instead" }).click();
+  await m.locator("textarea").fill("\n" + source.replace(/\r\n/g, "\n"));
+  await m.getByRole("button", { name: "Check pasted email" }).click();
+  await m.locator('[data-verdict="verified"]').waitFor();
+  await shot(m, "phone-pasted");
   await m.goto(`${BASE}/guarantee/0`);
   await m.getByTestId("earned").waitFor();
   await shot(m, "phone-guarantee");

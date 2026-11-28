@@ -62,6 +62,14 @@ export async function verifyDkim(raw: string | Buffer, opts: { resolver: Resolve
   const headerFrom = result.headerFrom ?? [];
   const sigs = (result.results ?? []).filter((r) => r.signature);
 
+  if (headerFrom.length === 0) {
+    return {
+      status: "none",
+      headerFrom,
+      reason:
+        "This isn't a complete email: it has no sender details or signature. Download the original message, or copy its full source (Gmail: ⋮ → Show original → Copy to clipboard).",
+    };
+  }
   if (headerFrom.length !== 1) {
     return { status: "fail", headerFrom, reason: "The email must have exactly one From address." };
   }

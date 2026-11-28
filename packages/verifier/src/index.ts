@@ -57,6 +57,8 @@ function field(v: string | undefined, source: FieldValue["source"]): FieldValue 
 }
 
 export async function analyzeEmail(raw: string | Buffer, opts: AnalyzeOptions = {}): Promise<AnalysisReport> {
+  // Pasted message source often starts with stray blank lines, which no real email has.
+  if (typeof raw === "string") raw = raw.replace(/^\s+/, "");
   const resolver = opts.resolver ?? defaultResolver();
   const [dkim, parsed] = await Promise.all([verifyDkim(raw, { resolver, now: opts.now }), parseEmail(raw)]);
 
