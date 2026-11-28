@@ -50,7 +50,7 @@ They get it all back if they onboard on time; the only cost is the guarantee bei
 Candidates still get full value: verifying offers and building the Promise Score need nothing from the company. That's the cold-start answer.
 
 **Can't someone fake the email?**
-Not without the company's private DKIM key. Pakka requires the signature to match the From domain and cover the whole body, so changing one digit of the salary breaks it. A scammer can sign mail from their own lookalike domain, which is why Pakka also checks for lookalikes, free mailboxes and fee requests.
+Not without the company's private DKIM key. Pakka requires the signature to match the From domain and cover the whole body, so changing one digit of the salary breaks it. A scammer can sign mail from their own lookalike domain, which is why Pakka also checks for lookalikes, free mailboxes and fee requests. And an offer sent from a hiring platform's own address, like Darwinbox or Workday, is shown as genuine but never counted toward any company's score, because the platform's signature doesn't say which employer used it.
 
 **Do you trust your own verifier?**
 Today, yes: one key signs attestations after checking DKIM, and it can be rotated. The roadmap moves the check onchain with zkEmail proofs so no one has to be trusted.

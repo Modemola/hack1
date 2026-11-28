@@ -1,12 +1,15 @@
 import { dkimVerify } from "mailauth";
 import type { Resolver } from "./resolver.js";
+import { hiringPlatform, orgDomain } from "./platforms.js";
 
 export type DkimStatus = "pass" | "fail" | "none";
 
 export interface DkimOutcome {
   status: DkimStatus;
-  /** Domain that cryptographically vouches for the email (aligned with the From header). */
+  /** Organization that cryptographically vouches for the email (aligned with the From header). */
   domain?: string;
+  /** Exact d= domain of that signature, e.g. mail.infosys.com when domain is infosys.com. */
+  signingDomain?: string;
   selector?: string;
   /** Base64 signature value (b= tag). Unique per email; used to derive the email id. */
   signature?: string;
@@ -75,7 +78,9 @@ export async function verifyDkim(raw: string | Buffer, opts: { resolver: Resolve
   if (good) {
     return {
       status: "pass",
-      domain: String(good.status.aligned).toLowerCase(),
+      // Credit the organization, so mail from careers.infosys.com and infosys.com builds one Promise Score.
+      domain: orgDomain(String(good.status.aligned)),
+      signingDomain: String(good.signingDomain ?? good.status.aligned).toLowerCase(),
       selector: good.selector,
       signature: good.signature,
       signedAt: good.signTime ? new Date(good.signTime) : undefined,
@@ -85,6 +90,15 @@ export async function verifyDkim(raw: string | Buffer, opts: { resolver: Resolve
 
   const passedButUnaligned = sigs.find((r) => r.status.result === "pass" && !r.status.aligned);
   if (passedButUnaligned) {
+    const platform = hiringPlatform(passedButUnaligned.signingDomain ?? "");
+    if (platform) {
+      // An email service signed it on the sender's behalf. Not proof of forgery, but not proof of the company either.
+      return {
+        status: "none",
+        headerFrom,
+        reason: `This email was signed by ${platform} (${passedButUnaligned.signingDomain}), an email service, not by ${headerFrom[0].split("@")[1] ?? "the sender"} itself. That proves ${platform} delivered it, not which company sent it. Ask HR to send the offer from their own company email.`,
+      };
+    }
     return {
       status: "fail",
       headerFrom,

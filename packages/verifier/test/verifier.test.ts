@@ -14,6 +14,8 @@ import {
   extractOffer,
   findDate,
   impersonatedEmployer,
+  hiringPlatform,
+  orgDomain,
   makeDemoEmail,
   signAttestation,
 } from "../src/index.js";
@@ -118,6 +120,71 @@ describe("DKIM verification", () => {
     const again = await analyzeEmail(fx("nimbus-offer"), opts);
     const once = await analyzeEmail(fx("nimbus-offer"), opts);
     expect(again.emailId).toBe(once.emailId);
+  });
+});
+
+// Signs a plain offer with a fresh key for any domain, and returns a resolver that serves that key.
+async function signedBy(from: string, signingDomain: string) {
+  const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
+  const pub = publicKey.export({ type: "spki", format: "der" }).toString("base64");
+  const resolver = async (name: string) => {
+    if (name === `sel._domainkey.${signingDomain}`) return [[`v=DKIM1; k=rsa; p=${pub}`]];
+    throw Object.assign(new Error("nf"), { code: "ENOTFOUND" });
+  };
+  const raw = [
+    `From: "Talent Team" <${from}>`,
+    "To: someone@student.demo",
+    "Subject: Offer Letter - Analyst",
+    "Date: Fri, 10 Jul 2026 09:30:00 +0000",
+    "",
+    "Dear Aarav, we are pleased to offer you the position of Analyst. Your date of joining is 15 August 2026.",
+    "",
+  ].join("\r\n");
+  const signed = await dkimSign(raw, {
+    signatureData: [{ signingDomain, selector: "sel", privateKey: privateKey.export({ type: "pkcs8", format: "pem" }) }],
+  });
+  return analyzeEmail(signed.signatures + raw, { resolver, ai: false });
+}
+
+describe("real-world senders", () => {
+  it("credits a company subdomain to the company, so one employer has one Promise Score", async () => {
+    const r = await signedBy("hr@careers.acme-example.co.in", "mail.acme-example.co.in");
+    expect(r.dkim.status).toBe("pass");
+    expect(r.dkim.domain).toBe("acme-example.co.in");
+    expect(r.dkim.signingDomain).toBe("mail.acme-example.co.in");
+    expect(r.attestable).toBe(true);
+  });
+
+  it("won't credit an offer sent from a hiring platform's own address to any employer", async () => {
+    const r = await signedBy("noreply@darwinbox.in", "darwinbox.in");
+    expect(r.dkim.status).toBe("pass");
+    expect(r.verdict).toBe("warning");
+    expect(r.sender.platform).toBe("Darwinbox");
+    expect(r.headline).toMatch(/Darwinbox/);
+    expect(r.attestable).toBe(false);
+  });
+
+  it("treats an email service signing for a company as unverifiable, not forged", async () => {
+    const r = await signedBy("hr@acme-example.com", "sendgrid.net");
+    expect(r.dkim.status).toBe("none");
+    expect(r.verdict).toBe("warning");
+    expect(r.dkim.reason).toMatch(/SendGrid/);
+    expect(r.attestable).toBe(false);
+  });
+
+  it("still calls an unknown third-party signature spoofing", async () => {
+    const r = await signedBy("hr@acme-example.com", "random-sender.net");
+    expect(r.dkim.status).toBe("fail");
+    expect(r.verdict).toBe("danger");
+  });
+
+  it("finds organizational domains with the public suffix list", () => {
+    expect(orgDomain("careers.infosys.com")).toBe("infosys.com");
+    expect(orgDomain("mail.tcs.co.in")).toBe("tcs.co.in");
+    expect(orgDomain("nimbus.demo")).toBe("nimbus.demo");
+    expect(orgDomain("hr.nimbus.demo")).toBe("nimbus.demo");
+    expect(hiringPlatform("em1234.myworkday.com")).toBe("Workday");
+    expect(hiringPlatform("infosys.com")).toBeUndefined();
   });
 });
 

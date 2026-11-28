@@ -5,11 +5,13 @@ import { findRedFlags, officialEmployer, type RedFlag } from "./redflags.js";
 import { aiRead, type AiOptions } from "./ai.js";
 import { defaultResolver, isDemoDomain, type Resolver } from "./resolver.js";
 import { emailIdFromSignature } from "./attest.js";
+import { hiringPlatform } from "./platforms.js";
 import { toUnixSeconds } from "./dates.js";
 
 export * from "./attest.js";
 export * from "./resolver.js";
 export * from "./redflags.js";
+export { hiringPlatform, orgDomain } from "./platforms.js";
 export { verifyDkim } from "./dkim.js";
 export { parseEmail } from "./parse.js";
 export { extractOffer, classify, type EmailKind } from "./extract.js";
@@ -27,8 +29,8 @@ export interface AnalysisReport {
   verdict: Verdict;
   headline: string;
   detail: string;
-  dkim: { status: DkimStatus; domain?: string; reason?: string; signedAt?: string };
-  sender: { address: string; name: string; domain: string; employer?: string; isDemo: boolean };
+  dkim: { status: DkimStatus; domain?: string; signingDomain?: string; reason?: string; signedAt?: string };
+  sender: { address: string; name: string; domain: string; employer?: string; platform?: string; isDemo: boolean };
   email: { subject: string; date?: string; kind: EmailKind };
   offer: { candidateName?: FieldValue; role?: FieldValue; ctc?: FieldValue; joinDate?: FieldValue };
   flags: RedFlag[];
@@ -82,6 +84,8 @@ export async function analyzeEmail(raw: string | Buffer, opts: AnalyzeOptions = 
   }
 
   const employer = dkim.domain ? officialEmployer(dkim.domain) : undefined;
+  // Genuine mail from a hiring platform's own domain (noreply@darwinbox.in): real, but it doesn't say which employer.
+  const platform = dkim.status === "pass" && dkim.domain ? hiringPlatform(dkim.domain) : undefined;
   const high = flags.filter((f) => f.severity === "high");
   const medium = flags.filter((f) => f.severity === "medium");
 
@@ -100,6 +104,10 @@ export async function analyzeEmail(raw: string | Buffer, opts: AnalyzeOptions = 
     verdict = "danger";
     headline = `Really sent by ${dkim.domain}, but it's a scam pattern`;
     detail = high[0].message;
+  } else if (platform) {
+    verdict = "warning";
+    headline = `Genuine ${platform} email, but not from the company itself`;
+    detail = `${platform}'s servers signed this email, which proves it came through ${platform}. It doesn't prove which company sent it, so Pakka can't credit it to an employer. Ask HR to send the offer from their own company email too.`;
   } else {
     const who = employer ? `${employer.name} (${dkim.domain})` : dkim.domain!;
     verdict = medium.length ? "warning" : "verified";
@@ -114,18 +122,20 @@ export async function analyzeEmail(raw: string | Buffer, opts: AnalyzeOptions = 
   const attestable =
     dkim.status === "pass" &&
     high.length === 0 &&
+    !platform &&
     ["OFFER", "POSTPONED", "REVOKED", "JOINED", "COMPANY_VERIFY"].includes(kind);
 
   return {
     verdict,
     headline,
     detail,
-    dkim: { status: dkim.status, domain: dkim.domain, reason: dkim.reason, signedAt: dkim.signedAt?.toISOString() },
+    dkim: { status: dkim.status, domain: dkim.domain, signingDomain: dkim.signingDomain, reason: dkim.reason, signedAt: dkim.signedAt?.toISOString() },
     sender: {
       address: parsed.fromAddress,
       name: parsed.fromName,
       domain: dkim.domain ?? fromDomain,
       employer: employer?.name,
+      platform,
       isDemo: isDemoDomain(dkim.domain ?? fromDomain),
     },
     email: { subject: parsed.subject, date: parsed.date?.toISOString(), kind },

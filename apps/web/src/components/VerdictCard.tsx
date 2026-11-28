@@ -111,7 +111,7 @@ export function VerdictCard({ report }: { report: AnalysisReport }) {
         {tech && (
           <dl className="text-xs font-mono grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 bg-sunk rounded-lg p-3 break-all">
             <dt className="text-muted">dkim</dt>
-            <dd>{report.dkim.status}{report.dkim.domain ? ` (d=${report.dkim.domain})` : ""}</dd>
+            <dd>{report.dkim.status}{report.dkim.domain ? ` (d=${report.dkim.signingDomain ?? report.dkim.domain})` : ""}</dd>
             {report.dkim.signedAt && (
               <>
                 <dt className="text-muted">signed</dt>

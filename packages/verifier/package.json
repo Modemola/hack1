@@ -11,6 +11,7 @@
   "dependencies": {
     "mailauth": "^8.1.0",
     "postal-mime": "^4.2.1",
+    "tldts": "7.4.19",
     "viem": "^2.58.6"
   },
   "devDependencies": {
