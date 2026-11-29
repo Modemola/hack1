@@ -1,0 +1,33 @@
+> pnpm --filter @pakka/verifier test
+> @pakka/verifier@0.1.0 test /home/user/hack1/packages/verifier
+> vitest run
+ RUN  v5.1.2 /home/user/hack1/packages/verifier
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  00:04:25
+   Duration  1.08s (import 57%, tests 37%, transform 5%)
+> pakka@ test:contracts /home/user/hack1
+> pnpm --filter @pakka/contracts test
+> @pakka/contracts@0.1.0 test /home/user/hack1/packages/contracts
+> hardhat test
+  PakkaRegistry
+    ✔ records a verified offer once and rejects a replay of the same email (2467ms)
+    ✔ rejects attestations not signed by the verifier, expired, or submitted by someone else
+    ✔ verifies a company wallet from a DKIM-proven email
+    ✔ tracks postponements, revocations and the Promise Score
+    ✔ counts a join well after the promised date as late and tallies delay days
+    ✔ only accepts event emails from the offer's own company, sent after the offer
+    ✔ lets a candidate report a silent delay only after the promised date plus grace
+    ✔ keeps escrow-reporting functions for the escrow contract only
+  JoiningGuarantee
+    ✔ only lets verified companies lock a guarantee
+    ✔ lets the company cancel an unaccepted offer for a full refund
+    ✔ streams a stipend once joining is late, even after a postponement
+    ✔ pays the candidate everything left, plus their pledge, when the company revokes
+    ✔ refunds the company in full when the candidate joins on time
+    ✔ splits the guarantee when the candidate joins late
+    ✔ settles a company's join claim after the dispute window
+    ✔ lets the candidate dispute a false join claim, and the stipend keeps running
+    ✔ returns the guarantee and pledge to the company when the candidate backs out
+    ✔ blocks strangers and disables time travel outside demo mode (38ms)
+  18 passing (3s)

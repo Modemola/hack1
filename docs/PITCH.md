@@ -18,23 +18,30 @@ Pakka makes a job offer something you can verify and something with money behind
 >
 > Students can use Pakka today, without waiting for any employer to sign up. Employers who opt in get a badge that wins them the best candidates.
 
-## 2-minute demo video script
+## Demo video script (4:30)
+
+Follows the playbook: one-liner, problem, the live flow, a real transaction on the explorer, an attack being caught, proof, honest limits.
 
 | Time | Screen | Say |
 |---|---|---|
-| 0:00 | Home page | "This is Pakka. Infosys, Wipro and TCS postponed joining for ten thousand freshers, and fake offers keep costing students money." |
-| 0:12 | Click **Lookalike scam** | "Here's a fake TCS offer. It's validly signed, but by tcs-onboarding, not tcs.com. And it asks for a ₹4,999 deposit. Pakka flags all of it." |
-| 0:27 | Click **Salary edited** | "Here someone edited the salary in a real offer. The company's signature no longer matches, so it's marked fake." |
-| 0:37 | Click **Genuine offer** | "A genuine offer gets the Pakka stamp. Pakka has read the role, pay and joining date." |
-| 0:45 | Record with guest wallet | "One click records it onchain, with no seed phrase. Only a hash and the dates go public." |
-| 0:55 | Switch to Company → Employers | "Now the employer side. The company proves its domain the same way, with one signed email." |
-| 1:05 | Create guaranteed offer | "It locks a joining guarantee: 1,500 dollars, with a 500-a-month stipend if joining is late." |
-| 1:15 | Switch to Candidate → Accept → **+1 month** | "The candidate accepts. Now joining slips a month… and the stipend starts streaming, every second. The company postponing doesn't stop it." |
-| 1:35 | Claim, then Company → **Revoke** | "If the company revokes, the candidate gets everything left in the guarantee." |
-| 1:45 | Promise Score page | "And the company's Promise Score drops, publicly and permanently." |
-| 1:55 | Home | "Pakka. Make every offer pakka." |
+| 0:00 | Home page | "This is Pakka. It checks that a job offer email is real, shows which employers keep their joining dates, and pays candidates while they wait. It runs on Base Sepolia." |
+| 0:20 | Home: the three statistics | "Infosys, Wipro and TCS postponed joining for more than ten thousand freshers. Tech Mahindra left a thousand graduates waiting nearly a year. And almost half the people who meet fake offers lose money. An offer letter is a promise with no teeth." |
+| 0:50 | Click **Genuine offer** | "Every company mail server signs its emails. Pakka checks that signature: this one is genuine, and it has read the role, pay and joining date." |
+| 1:05 | **Connect to record → Instant guest wallet → Record** | "One click records it onchain, with no crypto wallet and no seed phrase. Only a fingerprint, the company domain and the dates go public, never the letter." |
+| 1:20 | **Share proof** page | "The candidate can share proof with a bank or their family without sending the letter." |
+| 1:30 | Company role → **Employers** → verify Nimbus → lock a guarantee | "Now the employer. The company proves its domain with one signed email, then locks a joining guarantee: 1,500 dollars in stablecoins." |
+| 1:50 | Candidate → **Accept** → **+1 month** | "The candidate accepts. Joining slips a month, and the stipend starts streaming, every second. Postponing doesn't stop it." |
+| 2:10 | Company → **Revoke** | "If the company revokes, the candidate gets everything left in the guarantee." |
+| 2:20 | New tab: BaseScan, the revoke transaction from `evidence/` | "This is a real transaction. You can open it yourself: the escrow contract paid this candidate 1,312 dollars and 24 cents when the company revoked." |
+| 2:45 | Home → **Salary edited** | "Now the attacks. Someone edited the salary in a real offer: the signature no longer matches, so it's marked fake." |
+| 3:00 | **Lookalike scam** | "This one is validly signed, but by tcs-onboarding, not tcs.com, and it asks for a deposit. Pakka flags every part of it." |
+| 3:15 | Drop the genuine email again | "And the same email can't be recorded twice: Pakka shows the existing record instead." |
+| 3:30 | `/activity`, then a company page and **Compare** | "Everything is read live from the contracts: every offer, delay and payout. Companies get a Promise Score, and students can compare employers before they accept." |
+| 3:55 | GitHub: `evidence/` and the green CI run | "Every step of a full run is in the evidence folder with its transaction, and the tests run on every push." |
+| 4:10 | README: Known limits | "What's not finished: one trusted key signs the email checks today; zkEmail moves that onchain next. And this is test money on a testnet." |
+| 4:25 | Logo | "Pakka. Make every offer pakka." |
 
-A captioned silent version is already in [`pakka-demo.mp4`](pakka-demo.mp4); record your own voice-over over it or redo it live.
+The captioned silent draft in [`pakka-demo.mp4`](pakka-demo.mp4) shows most of these screens in a different order; it still needs your voice-over and the BaseScan moment at 2:20. Record a backup take of the main flow in case the live one fails.
 
 Record at 1280×800, browser zoom 110%, and do one dry run first so the guest wallets already have gas.
 
