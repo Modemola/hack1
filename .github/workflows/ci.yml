@@ -23,7 +23,7 @@ jobs:
         # A genuine sample must pass; an edited one must fail (non-zero exit).
         run: |
           pnpm -s check-email --sample genuine --offline
-          ! pnpm -s check-email --sample tampered --offline
+          if pnpm -s check-email --sample tampered --offline; then echo "Tampered email passed"; exit 1; fi
       - name: Contract tests
         run: pnpm test:contracts
       - name: Web lint and typecheck
