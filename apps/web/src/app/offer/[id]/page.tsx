@@ -57,7 +57,7 @@ export default async function OfferProofPage({ params }: Props) {
     <div className="grid gap-6 max-w-3xl">
       <div className="card relative overflow-hidden p-6 sm:p-8">
         <span className="stamp stamp-in absolute right-4 top-5 sm:right-8 sm:top-7 text-lg sm:text-3xl">Pakka</span>
-        <p className="text-xs font-semibold uppercase tracking-wider text-accent">Verified job offer</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-verified">Verified job offer</p>
         <h1 className="font-display text-3xl sm:text-5xl font-bold mt-2 break-all pr-28 sm:pr-48">{offer.domain}</h1>
         <p className="text-muted mt-3 max-w-xl">
           This offer email was signed by {offer.domain}&apos;s own mail servers and hasn&apos;t been edited since. Pakka checked the signature and recorded the

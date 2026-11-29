@@ -11,7 +11,7 @@ const OFFER: Record<OfferStatusName, [string, string]> = {
 
 const GUARANTEE: Record<GuaranteeStateName, [string, string]> = {
   NONE: ["Unknown", "bg-sunk text-muted"],
-  OFFERED: ["Awaiting acceptance", "bg-accent-soft text-accent"],
+  OFFERED: ["Awaiting acceptance", "bg-sunk text-muted"],
   ACCEPTED: ["Accepted", "bg-sunk text-ink"],
   JOINED: ["Joined", "bg-verified-soft text-verified"],
   REVOKED: ["Revoked", "bg-danger-soft text-danger"],

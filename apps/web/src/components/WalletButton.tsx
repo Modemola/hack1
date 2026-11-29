@@ -23,7 +23,7 @@ export function WalletButton() {
   if (!address) {
     return (
       <>
-        <button className="btn btn-primary btn-sm" onClick={() => setOpen(true)} disabled={connecting}>
+        <button className="btn btn-ink btn-sm" onClick={() => setOpen(true)} disabled={connecting}>
           <Wallet className="size-4" /> {connecting ? "Connecting…" : "Connect"}
         </button>
         {open && <ConnectDialog onClose={() => setOpen(false)} />}

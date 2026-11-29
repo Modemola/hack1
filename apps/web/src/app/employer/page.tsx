@@ -23,7 +23,7 @@ export default function EmployerPage() {
           your candidate is paid while they wait. Your Promise Score shows the world you keep your word.
         </p>
       </div>
-      <ConnectGate persona="company" why="Your company wallet makes and funds offers.">
+      <ConnectGate persona="company" why="Your company wallet makes and funds offers." preview={<EmployerSteps />}>
         <EmployerConsole />
       </ConnectGate>
     </div>
@@ -238,6 +238,43 @@ function MyGuarantees() {
           <ChevronRight className="size-4 text-muted" aria-hidden />
         </Link>
       ))}
+    </section>
+  );
+}
+
+const EMPLOYER_STEPS = [
+  {
+    title: "Prove your domain",
+    text: "Send one email from your company address. Pakka checks your mail server's signature and links your wallet to your domain. No paperwork.",
+  },
+  {
+    title: "Lock a joining guarantee",
+    text: "Set an amount and a monthly stipend. If you onboard on time, every rupee comes back. If joining slips past the grace period, your candidate is paid while they wait.",
+  },
+  {
+    title: "Show your Promise Score",
+    text: "Each offer you keep raises your public score. Embed the live badge on your careers page so candidates pick you over employers with no record.",
+  },
+];
+
+function EmployerSteps() {
+  return (
+    <section aria-labelledby="employer-how" className="grid gap-3">
+      <h2 id="employer-how" className="font-display text-xl font-bold mt-2">
+        How it works for employers
+      </h2>
+      <ol className="grid sm:grid-cols-3 gap-3">
+        {EMPLOYER_STEPS.map((s, i) => (
+          <li key={s.title} className="card p-4">
+            <p className="text-xs font-semibold text-muted">Step {i + 1}</p>
+            <p className="font-semibold mt-1">{s.title}</p>
+            <p className="text-sm text-muted mt-1">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p className="text-sm text-muted">
+        Want to see it first? Connect with a guest wallet and use the demo company <strong>Nimbus Systems</strong>.
+      </p>
     </section>
   );
 }

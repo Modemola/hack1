@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Briefcase, Check, Copy, MessageCircle, Share2 } from "lucide-react";
 
 /** Copy / LinkedIn / WhatsApp / native share for a page on this site. */
-export function ShareBar({ path, text }: { path: string; text: string }) {
+export function ShareBar({ path, text, primary = true }: { path: string; text: string; primary?: boolean }) {
   const [url, setUrl] = useState("");
   const [copied, setCopied] = useState(false);
   const [canShare, setCanShare] = useState(false);
@@ -27,7 +27,7 @@ export function ShareBar({ path, text }: { path: string; text: string }) {
   const enc = encodeURIComponent;
   return (
     <div className="flex flex-wrap gap-2">
-      <button className="btn btn-primary btn-sm" onClick={copy} disabled={!url}>
+      <button className={`btn ${primary ? "btn-primary" : "btn-ink"} btn-sm`} onClick={copy} disabled={!url}>
         {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />} {copied ? "Link copied" : "Copy link"}
       </button>
       <a className="btn btn-ghost btn-sm" href={`https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`} target="_blank" rel="noreferrer">

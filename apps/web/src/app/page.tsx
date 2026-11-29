@@ -51,7 +51,7 @@ export default function Home() {
     <div className="grid gap-16 sm:gap-20">
       <section className="grid lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-12 items-start">
         <div className="lg:pt-6">
-          <p className="text-sm font-semibold text-accent">For every fresher waiting on a joining date</p>
+          <p className="text-sm font-semibold text-muted">For every fresher waiting on a joining date</p>
           <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.02] mt-3">
             Is your offer{" "}
             <span className="whitespace-nowrap">
@@ -85,7 +85,7 @@ export default function Home() {
         <div className="grid sm:grid-cols-3 gap-4 mt-6">
           {STATS.map((s) => (
             <figure key={s.figure} className="card p-5">
-              <p className="font-display text-4xl font-bold text-accent tabular">{s.figure}</p>
+              <p className="font-display text-4xl font-bold tabular">{s.figure}</p>
               <p className="mt-2">{s.text}</p>
               <figcaption className="text-xs text-muted mt-3">
                 Source:{" "}
@@ -106,7 +106,7 @@ export default function Home() {
           {STEPS.map((s, i) => (
             <li key={s.title} className="card p-5">
               <div className="flex items-center gap-3">
-                <span className="grid place-items-center size-10 rounded-xl bg-accent-soft text-accent">
+                <span className="grid place-items-center size-10 rounded-xl bg-sunk text-ink">
                   <s.icon className="size-5" aria-hidden />
                 </span>
                 <span className="text-xs font-semibold text-muted">Step {i + 1}</span>

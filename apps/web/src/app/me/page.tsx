@@ -54,7 +54,19 @@ export default function MyOffersPage() {
         <h1 className="font-display text-3xl sm:text-4xl font-bold">My offers</h1>
         <p className="text-muted mt-2">Your verified offers and joining guarantees. Got an update email from the company? Verify it on the home page to add it here.</p>
       </div>
-      <ConnectGate persona="candidate" why="Your offers are tied to your wallet.">
+      <ConnectGate
+        persona="candidate"
+        why="Your offers are tied to your wallet."
+        preview={
+          <p className="text-sm text-muted">
+            Nothing recorded yet?{" "}
+            <Link href="/" className="underline underline-offset-2 hover:text-ink">
+              Check an offer email
+            </Link>{" "}
+            first, or try one of the sample emails there.
+          </p>
+        }
+      >
         {error && <p className="text-sm text-danger" role="alert">{error}</p>}
 
         <section className="grid gap-3">

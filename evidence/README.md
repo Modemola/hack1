@@ -34,7 +34,7 @@ The money is pUSD, a test stablecoin with an open faucet; the demo deployment ru
 
 [`test-output.txt`](test-output.txt) is the raw output of the unit tests (27 verifier tests, 18 contract tests). CI runs them on every push: see the repository's Actions tab.
 
-The browser test (`apps/web/e2e/demo-flow.cjs`) drives the whole two-sided demo, 20+ steps, as candidate and company. Its latest full pass was on a local chain; the screenshots prefixed `local-` come from that run.
+The browser test (`apps/web/e2e/demo-flow.cjs`) drives the whole two-sided demo, 21 steps, as candidate and company, including pasting an email on a phone. Its latest full pass (all 21 steps, no console errors) was on a local chain; the screenshots prefixed `local-` come from that run.
 
 ## 4. Screenshots
 
@@ -51,6 +51,8 @@ The browser test (`apps/web/e2e/demo-flow.cjs`) drives the whole two-sided demo,
 | `local-14-revoked-payout.png` | The company revokes; the candidate is paid out |
 | `local-16-company-score.png` | The company's public Promise Score |
 | `local-19-phone-verified.png` | The verifier on a phone |
+| `sepolia-proof.png` | The in-app proof page: every transaction above, checked live against Base Sepolia (9 of 9 confirmed) |
+| `sepolia-guarantee-revoked.png` | The revoked guarantee on Base Sepolia: $1,525 paid to the candidate (whole guarantee plus pledge) |
 | `sepolia-activity.png` | Totals and latest activity read live from the Base Sepolia contracts |
 | `sepolia-compare.png` | Comparing companies, live data |
 | `sepolia-offer-page.png` | A real recorded offer's proof page on Base Sepolia |

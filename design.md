@@ -8,6 +8,7 @@
 
 - **Light first**, warm paper background, like an offer letter. Dark mode is supported through the same tokens.
 - **One accent: orange** (`--accent`: #d9480f light, #ff7a2f dark). Used once per screen, for the main action (Choose .eml file, Record, Lock guarantee). Never for decoration.
+- **Other strong actions use ink** (`.btn-ink`, dark on light): the header's Connect button, secondary share buttons. Everything else is a ghost button.
 - **Verdict colors are not accents.** Green = verified / paid, amber = delayed / warning, red = fake / revoked. They only ever describe a state, never a button.
 - The **stamp** (green double border, slightly rotated) appears only on verified things: a verified email, a recorded offer, the proof page.
 

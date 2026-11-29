@@ -142,7 +142,7 @@ export default async function ComparePage({ searchParams }: Props) {
           </p>
           {rows.length > 1 && (
             <div className="max-w-3xl">
-              <ShareBar path={`/compare?d=${encodeURIComponent(domains.join(","))}`} text={`Which of these employers keeps its joining dates? ${domains.join(" vs ")} on Pakka.`} />
+              <ShareBar primary={false} path={`/compare?d=${encodeURIComponent(domains.join(","))}`} text={`Which of these employers keeps its joining dates? ${domains.join(" vs ")} on Pakka.`} />
             </div>
           )}
         </>

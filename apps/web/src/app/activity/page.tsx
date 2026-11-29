@@ -19,7 +19,7 @@ export default async function ActivityPage() {
   return (
     <div className="grid gap-8 max-w-4xl">
       <div>
-        <p className="text-sm font-semibold text-accent">Public record</p>
+        <p className="text-sm font-semibold text-muted">Public record</p>
         <h1 className="font-display text-3xl sm:text-4xl font-bold mt-2">Everything on Pakka, in the open</h1>
         <p className="text-muted mt-3 max-w-2xl">
           These numbers are read straight from Pakka&apos;s contracts on {chain.name}, not from our database. Anyone can check them, and nobody,

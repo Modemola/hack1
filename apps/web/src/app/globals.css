@@ -126,6 +126,14 @@ body {
 .btn-primary:hover:not(:disabled) {
   filter: brightness(1.06);
 }
+/* Strong but not the main action (design.md: the accent is used once per screen). */
+.btn-ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-ink:hover:not(:disabled) {
+  opacity: 0.9;
+}
 .btn-ghost {
   background: transparent;
   color: var(--ink);

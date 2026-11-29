@@ -67,7 +67,7 @@ export function VerdictCard({ report }: { report: AnalysisReport }) {
               <p className="label flex items-center gap-1">
                 {label}
                 {v!.source === "ai" && (
-                  <span className="inline-flex items-center gap-0.5 text-[0.65rem] font-semibold text-accent" title="Read by AI from the signed email text">
+                  <span className="inline-flex items-center gap-0.5 text-[0.65rem] font-semibold text-muted" title="Read by AI from the signed email text">
                     <Sparkles className="size-3" /> AI
                   </span>
                 )}
@@ -93,7 +93,7 @@ export function VerdictCard({ report }: { report: AnalysisReport }) {
 
         {report.ai.summary && (
           <p className="text-sm text-muted flex gap-2">
-            <Sparkles className="size-4 mt-0.5 shrink-0 text-accent" aria-hidden />
+            <Sparkles className="size-4 mt-0.5 shrink-0 text-muted" aria-hidden />
             <span>{report.ai.summary}</span>
           </p>
         )}

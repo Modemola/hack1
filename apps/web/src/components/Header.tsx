@@ -10,6 +10,7 @@ const NAV = [
   { href: "/me", label: "My offers" },
   { href: "/activity", label: "Activity" },
   { href: "/employer", label: "Employers" },
+  { href: "/proof", label: "Proof" },
 ];
 
 export function Logo() {
@@ -52,7 +53,7 @@ export function Header() {
           <WalletButton />
         </div>
       </div>
-      <nav className="md:hidden flex gap-1 overflow-x-auto px-4 pb-2 -mt-1" aria-label="Main">
+      <nav className="md:hidden flex gap-1 overflow-x-auto pl-4 pr-12 pb-2 -mt-1 [mask-image:linear-gradient(to_right,black_82%,transparent)] [scrollbar-width:none]" aria-label="Main">
         {NAV.map((n) => {
           const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
           return (

@@ -10,7 +10,7 @@
 
 **It's not a mock.** A candidate was paid **$1,312.24** when a company revoked a guaranteed offer: [`0x156c8718…`](https://sepolia.basescan.org/tx/0x156c8718d4c122f46c5d8ec945aed9b9a09342a2c37501c629a61b46b61c4e9d). The full lifecycle, from recording the offer to the payout, is in [`evidence/`](evidence/README.md).
 
-**Fastest way to judge this:** open the live link and click **Lookalike scam**, **Salary edited** and **Genuine offer**. No wallet, no sign-up. To go onchain, click **Connect to record → Instant guest wallet**: Pakka funds it with test gas for you.
+**Fastest way to judge this:** open the live link's **Proof** page (`/proof`): it checks every transaction of a full run live against the chain. Then, on the home page, click **Lookalike scam**, **Salary edited** and **Genuine offer**. No wallet, no sign-up. To go onchain, click **Connect to record → Instant guest wallet**: Pakka funds it with test gas for you.
 
 ---
 
@@ -32,6 +32,7 @@ An offer letter is a promise with no teeth.
 | **Guarantee** | Get offers with money behind them. | A company proves its domain with a DKIM-signed email (`Pakka verify 0x…`), then locks a **joining guarantee** in stablecoins in `JoiningGuarantee`. If joining slips past the promised date plus grace, a **stipend streams to the candidate every second**; postponing doesn't pause it. If the company revokes, the candidate gets everything left. Join on time and the company gets it all back. |
 | **Share** | Prove your offer to family, a bank or a college without sending the letter. | Every recorded offer gets a public page (`/offer/<id>`) with a link-preview image for LinkedIn and WhatsApp; company Promise Score pages and the home page have their own previews too. Companies get a live **Promise Score badge** (`/api/badge/<domain>`) to embed on their careers page. |
 | **Compare** | Choose between offers, or decide which recruiters to invite to campus. | `/compare?d=a.com,b.com` puts up to four companies side by side: score, delays, revocations, average delay and how many offers were backed by a guarantee. Accepts domains, URLs or HR email addresses, and the link can be shared. |
+| **Proof** | Check that it's real without reading code. | `/proof` re-checks the contracts and every transaction of one full run against Base Sepolia each time it loads, and decodes what each one did (amounts paid, offers recorded). |
 | **Audit** | See the whole network at a glance. | The home page and `/activity` show totals read straight from contract state (offers, delays, revocations, money locked and paid to candidates), with the latest offers and guarantees. No indexer or database. |
 
 Candidates get value on day one, before any employer signs up: verification and the Promise Score need nothing from the company. The guarantee is the premium tier employers opt into.
@@ -165,7 +166,7 @@ cd apps/web && node e2e/demo-flow.cjs http://localhost:3000
 
 - **Verifier (27 tests):** genuine, tampered, unsigned and lookalike-scam emails; signatures from another domain; free mailboxes; company subdomains; hiring-platform and email-service senders; pasted message source; replay protection; date parsing; lookalike detection without false positives; EIP-712 signing; DNS-over-HTTPS parsing; AI failure handling.
 - **Contracts (18 tests):** attestation checks (signer, expiry, subject, replay), company verification, postponement / revocation / joining accounting and the Promise Score, silent-delay reporting, and every guarantee path (cancel, streaming stipend through a postponement, revoke payout, on-time and late joining, join claims and disputes, candidate withdrawal, demo mode off).
-- **End to end:** drives the whole two-sided demo in a real browser, as candidate and company, including dropping an already-recorded email, the shareable proof page, its preview image, the badge and the activity page, and checks the phone layout. It passes against a local chain; the read-only pages were also checked against the live Base Sepolia contracts.
+- **End to end (21 steps):** drives the whole two-sided demo in a real browser, as candidate and company, including dropping an already-recorded email, pasting an email on a phone, the shareable proof page, its preview image, the badge and the activity page, and checks the phone layout. It passes against a local chain; the read-only pages were also checked against the live Base Sepolia contracts.
 
 ## Known limits
 

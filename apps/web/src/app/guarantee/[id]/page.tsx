@@ -138,6 +138,25 @@ function Ticker({ g, fetchedAt }: { g: Guarantee; fetchedAt: number }) {
               ? "The full guarantee has been earned."
               : "The stipend has stopped.";
 
+  if (g.state === "REVOKED") {
+    // On revoke the contract sends the candidate everything left plus their pledge, so the total is the whole guarantee.
+    const rest = g.amount - g.earned;
+    return (
+      <div className="card p-5 sm:p-6 grid gap-3" aria-live="off">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted">Paid to the candidate</p>
+        <p className="font-display text-5xl sm:text-6xl font-bold tabular text-verified" data-testid="earned">
+          {usd(g.amount + g.pledge)}
+        </p>
+        <div className="h-2 rounded-full bg-verified" aria-hidden />
+        <p className="text-sm text-muted">
+          {g.companyDomain || "The company"} revoked the offer, so the candidate got the whole guarantee: {usd(g.earned)} in delay stipend, then the
+          remaining {usd(rest)}
+          {g.pledge > 0n ? `, plus their ${usd(g.pledge)} pledge back` : ""}.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="card p-5 sm:p-6 grid gap-3" aria-live="off">
       <p className="text-xs font-semibold uppercase tracking-wider text-muted">Delay stipend earned</p>
@@ -183,8 +202,8 @@ function Facts({ g }: { g: Guarantee }) {
 
 function Timeline({ g }: { g: Guarantee }) {
   const points = [
-    { t: g.createdAt, label: "Offer made", tone: "bg-ink" },
-    { t: g.joinDate, label: "Promised joining", tone: "bg-accent" },
+    { t: g.createdAt, label: "Offer made", tone: "bg-muted" },
+    { t: g.joinDate, label: "Promised joining", tone: "bg-ink" },
     { t: g.stipendStart, label: "Stipend starts", tone: "bg-verified" },
   ];
   if (g.currentJoinDate !== g.joinDate) points.push({ t: g.currentJoinDate, label: "New date", tone: "bg-warn" });
@@ -250,7 +269,7 @@ function Explainer({ g }: { g: Guarantee }) {
       text = `The candidate joined. They kept ${usd(g.paid)} in stipend${g.pledge ? " and got their pledge back" : ""}; the rest went back to ${g.companyDomain}.`;
       break;
     case "REVOKED":
-      text = `${g.companyDomain} revoked the offer. The candidate received everything left in the guarantee${g.pledge ? " plus their pledge" : ""}.`;
+      text = `This offer now counts as revoked on ${g.companyDomain}'s public Promise Score, permanently.`;
       break;
     case "WITHDRAWN":
       text = "The candidate backed out. The guarantee and pledge went back to the company.";
@@ -303,6 +322,8 @@ function Actions({ g, onDone }: { g: Guarantee; onDone: () => Promise<void> }) {
   const claimWindowOpen = g.joinClaimedAt > 0n && !g.disputed && g.now < g.joinClaimedAt + BigInt(DISPUTE_WINDOW);
   const claimWindowOver = g.joinClaimedAt > 0n && !g.disputed && g.now >= g.joinClaimedAt + BigInt(DISPUTE_WINDOW);
 
+  const settled = g.state === "JOINED" || g.state === "REVOKED" || g.state === "WITHDRAWN" || g.state === "CANCELLED";
+  if (!address && settled) return null;
   if (!address) {
     return (
       <div className="card p-5 flex flex-wrap items-center gap-3">
@@ -401,7 +422,7 @@ function Actions({ g, onDone }: { g: Guarantee; onDone: () => Promise<void> }) {
       {demoMode && active && g.state === "ACCEPTED" && (
         <div className="card p-5 grid gap-3 border-dashed">
           <div className="flex items-center gap-2">
-            <FastForward className="size-5 text-accent" aria-hidden />
+            <FastForward className="size-5 text-muted" aria-hidden />
             <p className="font-display font-semibold">Demo time machine</p>
           </div>
           <p className="text-sm text-muted">

@@ -132,7 +132,7 @@ export function Verifier({
           <p className="font-display font-semibold text-lg mt-3">{dropTitle}</p>
           <p className="text-sm text-muted mt-1">{dropText}</p>
           <div className="flex flex-wrap justify-center gap-2 mt-4">
-            <button className="btn btn-primary" onClick={() => fileRef.current?.click()} disabled={!!busy}>
+            <button className={`btn ${pasteOpen ? "btn-ghost" : "btn-primary"}`} onClick={() => fileRef.current?.click()} disabled={!!busy}>
               {busy === "file" ? <Loader2 className="size-4 animate-spin" /> : <FileCheck2 className="size-4" />} Choose .eml file
             </button>
             <button className="btn btn-ghost" onClick={() => setPasteOpen((p) => !p)} aria-expanded={pasteOpen}>
