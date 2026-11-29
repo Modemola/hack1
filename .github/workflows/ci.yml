@@ -17,6 +17,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Verifier tests
         run: pnpm test:verifier
+      - name: Verifier typecheck
+        run: pnpm --filter @pakka/verifier typecheck
+      - name: Command-line checker
+        # A genuine sample must pass; an edited one must fail (non-zero exit).
+        run: |
+          pnpm -s check-email --sample genuine --offline
+          ! pnpm -s check-email --sample tampered --offline
       - name: Contract tests
         run: pnpm test:contracts
       - name: Web lint and typecheck

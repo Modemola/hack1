@@ -10,6 +10,8 @@
 
 **It's not a mock.** A candidate was paid **$1,312.24** when a company revoked a guaranteed offer: [`0x156c8718…`](https://sepolia.basescan.org/tx/0x156c8718d4c122f46c5d8ec945aed9b9a09342a2c37501c629a61b46b61c4e9d). The full lifecycle, from recording the offer to the payout, is in [`evidence/`](evidence/README.md).
 
+**No live link handy?** One command checks an email on your own machine and looks it up onchain: `pnpm install && pnpm check-email --sample genuine` (or `--sample tampered`, `--sample scam`, or a path to a real `.eml`).
+
 **Fastest way to judge this:** open the live link's **Proof** page (`/proof`): it checks every transaction of a full run live against the chain. Then, on the home page, click **Lookalike scam**, **Salary edited** and **Genuine offer**. No wallet, no sign-up. To go onchain, click **Connect to record → Instant guest wallet**: Pakka funds it with test gas for you.
 
 ---
@@ -149,6 +151,20 @@ DEPLOYER_PRIVATE_KEY=0x... VERIFIER_ADDRESS=0x... npx ts-node scripts/deploy-vie
 ```bash
 cd ../../apps/web && node scripts/use-deployment.mjs baseSepolia .env.production
 ```
+
+## Check an email from the command line
+
+No app, wallet or Pakka server involved: the checks run on your machine, real company keys come from real DNS, and the offer is looked up directly in `PakkaRegistry` on Base Sepolia.
+
+```bash
+pnpm check-email path/to/offer.eml
+```
+
+```bash
+pnpm check-email --sample genuine
+```
+
+Options: `--sample genuine|tampered|scam`, `-` to read from stdin, `--json` for machine-readable output, `--offline` to skip the onchain lookup. It exits with 1 when an email is fake or a scam, so it can be used in scripts.
 
 ## Tests
 

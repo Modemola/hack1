@@ -115,8 +115,14 @@ ${c.signer}`,
 /** Builds a DKIM-signed demo email (.eml) for a fictional company. */
 export async function makeDemoEmail(input: DemoEmailInput): Promise<string> {
   const c = DEMO_COMPANIES[input.company];
+  // Same defaults as the app's sample emails: joining in 45 days, a postponement adds 120 more.
+  const day = new Date(input.sentAt ?? Date.now());
+  day.setUTCHours(0, 0, 0, 0);
+  const joinDate = input.joinDate ?? new Date(day.getTime() + 45 * 86400_000);
   const filled = {
     ...input,
+    joinDate,
+    newJoinDate: input.newJoinDate ?? new Date(joinDate.getTime() + 120 * 86400_000),
     candidateName: input.candidateName ?? "Aarav Sharma",
     role: input.role ?? "Associate Software Engineer",
     ctc: input.ctc ?? "6,50,000",

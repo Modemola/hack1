@@ -36,6 +36,8 @@ The money is pUSD, a test stablecoin with an open faucet; the demo deployment ru
 
 The browser test (`apps/web/e2e/demo-flow.cjs`) drives the whole two-sided demo, 21 steps, as candidate and company, including pasting an email on a phone. Its latest full pass (all 21 steps, no console errors) was on a local chain; the screenshots prefixed `local-` come from that run.
 
+`check-email-output.txt` is the command-line checker (`pnpm check-email --sample …`) run against all three sample emails, including the live Base Sepolia lookup. CI runs it on every push too.
+
 ## 4. Screenshots
 
 | File | What it shows |

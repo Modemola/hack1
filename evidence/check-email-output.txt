@@ -1,0 +1,50 @@
+$ pnpm check-email --sample genuine
+
+✓ Genuine: sent by nimbus.demo
+  Cryptographically signed by nimbus.demo's mail servers, and not edited since. We prove who sent it; check the company itself too.
+
+  From       talent@nimbus.demo
+  Signature  valid (signed by nimbus.demo)
+  Kind       offer
+  Role       Associate Software Engineer
+  Pay        ₹ 6,50,000 per annum
+  Joining    2027-01-13
+
+  Offer id   0xbdf971515018c97a48119509a1030946e7243600935155db53eb02cf0ebd2a76
+  Onchain    not recorded on Pakka yet
+
+  nimbus.demo is a fictional demo company, signed with Pakka's published demo key.
+
+$ pnpm check-email --sample tampered
+
+✗ Fake or altered email
+  The email was changed after it was sent: its content no longer matches the sender's signature.
+
+  From       talent@nimbus.demo
+  Signature  does not match
+  Kind       offer
+  Role       Associate Software Engineer
+  Pay        ₹ 16,50,000 per annum
+  Joining    2027-01-13
+
+  nimbus.demo is a fictional demo company, signed with Pakka's published demo key.
+
+$ pnpm check-email --sample scam
+
+✗ Really sent by tcs-onboarding.demo, but it's a scam pattern
+  tcs-onboarding.demo looks like TCS, but TCS only uses tcs.com, tataconsultancyservices.com.
+
+  From       hr.desk@tcs-onboarding.demo
+  Signature  valid (signed by tcs-onboarding.demo)
+  Kind       offer
+  Role       Associate Software Engineer
+  Pay        ₹ 9,80,000 per annum
+  Joining    2027-01-13
+  ⚑ tcs-onboarding.demo looks like TCS, but TCS only uses tcs.com, tataconsultancyservices.com.
+  ⚑ Asks you to pay a fee or deposit. Genuine employers never charge candidates to join.
+  ⚑ Moves the conversation to WhatsApp or Telegram, a common scam pattern.
+  ⚑ Pressures you to act within hours. Real offers give you time.
+  ⚑ Offers a job with no interview.
+
+  tcs-onboarding.demo is a fictional demo company, signed with Pakka's published demo key.
+

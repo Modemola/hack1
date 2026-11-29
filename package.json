@@ -5,7 +5,8 @@
   "scripts": {
     "test": "pnpm -r test",
     "test:contracts": "pnpm --filter @pakka/contracts test",
-    "test:verifier": "pnpm --filter @pakka/verifier test"
+    "test:verifier": "pnpm --filter @pakka/verifier test",
+    "check-email": "pnpm --silent --filter @pakka/verifier exec tsx bin/check-email.ts"
   },
   "packageManager": "pnpm@10.28.0"
 }
